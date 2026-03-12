@@ -670,6 +670,12 @@ if(NOT ${universal_build})
             set(ASTCENC_LIB_TARGET astcenc-none-static)
         endif()
     endif()
+else()
+    # Universal build: use "none" ISA as base. Top-level build script can add per-arch
+    # SIMD via -Xarch flags (e.g. -Xarch_arm64 -DASTCENC_NEON=1).
+    set(ASTCENC_ISA_NONE ON CACHE BOOL "" FORCE)
+    set(ASTCENC_UNIVERSAL_BUILD OFF)
+    set(ASTCENC_LIB_TARGET astcenc-none-static)
 endif()
 
 # setting ASTCENC_DECOMPRESSOR to ON breaks the build, so force it to OFF
